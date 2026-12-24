@@ -33,7 +33,7 @@ test-suite "flyweight" :
     [ run test_serialization.cpp      test_serialization_main.cpp
           /boost/serialization//boost_serialization/<link>static       ]
     [ run test_set_factory.cpp        test_set_factory_main.cpp        ]
-    [ run tmp_key_extractor.cpp       test_tmp_key_extractor_main.cpp  ]
+    [ run tes_tmp_key_extractor.cpp   test_tmp_key_extractor_main.cpp  ]
     ;
 
 lib intermod_holder_dll : intermod_holder_dll.cpp :
