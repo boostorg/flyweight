@@ -36,7 +36,9 @@ struct extract_key_ref
   const int& operator()(const value& x)const noexcept{return x.n;}
 };
 
-template<typename ValueOrKeyValue,typename KeyReturnType,typename TrackingPolicy>
+template<
+  typename ValueOrKeyValue,typename KeyReturnType,typename TrackingPolicy
+>
 void test_tmp_key_extractor()
 {
   using flyweight=boost::flyweights::flyweight<ValueOrKeyValue,TrackingPolicy>;

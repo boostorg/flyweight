@@ -175,7 +175,6 @@ private:
 public:
   typedef typename value_policy::key_type      key_type;
   typedef typename value_policy::value_type    value_type;
-  typedef typename core::key_return_type       key_return_type;
 
   /* static data initialization */
 
@@ -241,7 +240,7 @@ public:
 
   /* convertibility to underlying type */
   
-  key_return_type get_key()const
+  typename core::key_return_type get_key()const
   BOOST_NOEXCEPT_IF(noexcept(core::key(boost::declval<const handle_type&>())))
   {
     return core::key(h);
