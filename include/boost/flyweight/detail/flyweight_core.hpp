@@ -198,7 +198,7 @@ public:
   }
 
   static key_return_type key(const handle_type& h)
-  BOOST_NOEXCEPT_IF(noexcept(accept_key(
+  BOOST_NOEXCEPT_IF(noexcept(flyweight_core::accept_key(
     static_cast<const rep_type&>(boost::declval<const entry_type&>()))))
   {
     return static_cast<const rep_type&>(entry(h));

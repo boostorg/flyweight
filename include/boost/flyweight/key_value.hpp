@@ -105,9 +105,9 @@ struct variant_key_value:value_marker
 
     operator key_return_type()const
     BOOST_NOEXCEPT_IF(
-      noexcept(accept_key(key_from_value(
+      noexcept(rep_type::accept_key(rep_type::key_from_value(
         boost::declval<const value_type&>())))&&
-      noexcept(accept_key(boost::declval<key_type&>())))
+      noexcept(rep_type::accept_key(boost::declval<key_type&>())))
     {
       if(value_cted)return key_from_value(*value_ptr());
       else          return *key_ptr();
@@ -137,7 +137,7 @@ struct variant_key_value:value_marker
     static key_return_type key_from_value(const value_type& x)
     BOOST_NOEXCEPT_IF(
       noexcept(KeyFromValue())&&
-      noexcept(accept_key(boost::declval<KeyFromValue&>()(x))))
+      noexcept(rep_type::accept_key(boost::declval<KeyFromValue&>()(x))))
     {
       KeyFromValue k;
       return k(x);

@@ -89,7 +89,8 @@ public:
 
   operator const Value&()const BOOST_NOEXCEPT{return x;}
   operator key_return_type()const
-  BOOST_NOEXCEPT_IF(noexcept(accept_key(boost::declval<const Value&>())))
+  BOOST_NOEXCEPT_IF(
+    noexcept(refcounted_value::accept_key(boost::declval<const Value&>())))
   {return x;}
     
 #if !defined(BOOST_NO_MEMBER_TEMPLATE_FRIENDS)
