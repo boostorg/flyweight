@@ -1,4 +1,4 @@
-/* Copyright 2006-2024 Joaquin M Lopez Munoz.
+/* Copyright 2006-2026 Joaquin M Lopez Munoz.
  * Distributed under the Boost Software License, Version 1.0.
  * (See accompanying file LICENSE_1_0.txt or copy at
  * http://www.boost.org/LICENSE_1_0.txt)
@@ -50,8 +50,11 @@ namespace detail{
 template<typename Key,typename Value,typename KeyFromValue>
 struct variant_key_value:value_marker
 {
-  typedef Key   key_type;
-  typedef Value value_type;
+  typedef Key                          key_type;
+  typedef decltype(
+    boost::declval<KeyFromValue&>()(
+      boost::declval<const Value&>())) key_return_type;
+  typedef Value                        value_type;
 
   class rep_type
   {
@@ -100,9 +103,11 @@ struct variant_key_value:value_marker
       else          key_ptr()->~key_type();
     }
 
-    operator const key_type&()const
-    BOOST_NOEXCEPT_IF(noexcept(
-      boost::declval<KeyFromValue>()(boost::declval<const value_type&>())))
+    operator key_return_type()const
+    BOOST_NOEXCEPT_IF(
+      noexcept(accept_key(key_from_value(
+        boost::declval<const value_type&>())))&&
+      noexcept(accept_key(boost::declval<key_type&>())))
     {
       if(value_cted)return key_from_value(*value_ptr());
       else          return *key_ptr();
@@ -117,6 +122,8 @@ struct variant_key_value:value_marker
   private:
     friend struct variant_key_value;
 
+    static void accept_key(key_return_type) BOOST_NOEXCEPT;
+
     key_type* key_ptr()const
     {
       return static_cast<key_type*>(static_cast<void*>(&key_spc));
@@ -127,7 +134,10 @@ struct variant_key_value:value_marker
       return static_cast<value_type*>(static_cast<void*>(&value_spc));
     }
 
-    static const key_type& key_from_value(const value_type& x)
+    static key_return_type key_from_value(const value_type& x)
+    BOOST_NOEXCEPT_IF(
+      noexcept(KeyFromValue())&&
+      noexcept(accept_key(boost::declval<KeyFromValue&>()(x))))
     {
       KeyFromValue k;
       return k(x);

@@ -8,7 +8,7 @@
  * See http://www.boost.org/libs/flyweight for library home page.
  */
 
-#include "test_no_tracking.hpp"
+#include "test_tmp_key_extractor.hpp"
 
 #include <boost/core/lightweight_test.hpp>
 #include <boost/flyweight.hpp>

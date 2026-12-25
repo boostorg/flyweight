@@ -1,6 +1,6 @@
 /* Flyweight class. 
  *
- * Copyright 2006-2024 Joaquin M Lopez Munoz.
+ * Copyright 2006-2026 Joaquin M Lopez Munoz.
  * Distributed under the Boost Software License, Version 1.0.
  * (See accompanying file LICENSE_1_0.txt or copy at
  * http://www.boost.org/LICENSE_1_0.txt)
@@ -175,6 +175,7 @@ private:
 public:
   typedef typename value_policy::key_type      key_type;
   typedef typename value_policy::value_type    value_type;
+  typedef typename core::key_return_type       key_return_type;
 
   /* static data initialization */
 
@@ -240,7 +241,7 @@ public:
 
   /* convertibility to underlying type */
   
-  const key_type& get_key()const
+  key_return_type get_key()const
   BOOST_NOEXCEPT_IF(noexcept(core::key(boost::declval<const handle_type&>())))
   {
     return core::key(h);

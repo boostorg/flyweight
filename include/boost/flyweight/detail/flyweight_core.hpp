@@ -1,4 +1,4 @@
-/* Copyright 2006-2024 Joaquin M Lopez Munoz.
+/* Copyright 2006-2026 Joaquin M Lopez Munoz.
  * Distributed under the Boost Software License, Version 1.0.
  * (See accompanying file LICENSE_1_0.txt or copy at
  * http://www.boost.org/LICENSE_1_0.txt)
@@ -16,6 +16,7 @@
 #include <boost/config.hpp> /* keep it first to prevent nasty warns in MSVC */
 #include <boost/core/no_exceptions_support.hpp>
 #include <boost/config/workaround.hpp>
+#include <boost/flyweight/detail/key_return_type.hpp>
 #include <boost/flyweight/detail/perfect_fwd.hpp>
 #include <boost/mpl/apply.hpp>
 #include <boost/type_traits/declval.hpp>
@@ -127,6 +128,9 @@ public:
   typedef typename ValuePolicy::key_type     key_type;
   typedef typename ValuePolicy::value_type   value_type;
   typedef typename ValuePolicy::rep_type     rep_type;
+  typedef typename detail::key_return_type<
+    rep_type,key_type
+  >::type                                    key_return_type;
   typedef typename mpl::apply2<
     typename TrackingPolicy::entry_type,
     rep_type,
@@ -193,9 +197,9 @@ public:
     return static_cast<const rep_type&>(entry(h));
   }
 
-  static const key_type& key(const handle_type& h)
-  BOOST_NOEXCEPT_IF(noexcept(
-    static_cast<const rep_type&>(boost::declval<const entry_type&>())))
+  static key_return_type key(const handle_type& h)
+  BOOST_NOEXCEPT_IF(noexcept(accept_key(
+    static_cast<const rep_type&>(boost::declval<const entry_type&>()))))
   {
     return static_cast<const rep_type&>(entry(h));
   }
@@ -220,6 +224,8 @@ private:
     HolderSpecifier,
     holder_arg
   >::type                             holder_type;
+
+  static void accept_key(key_return_type) BOOST_NOEXCEPT;
 
   /* [key|copy|move]_construct_value: poor-man's pre-C++11 lambdas */
 
