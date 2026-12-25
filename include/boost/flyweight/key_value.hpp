@@ -58,6 +58,21 @@ struct variant_key_value:value_marker
 
   class rep_type
   {
+    /* Defined early for the benefit of compilers having trouble with
+     * these being used in noexcept(noexcept(...)) qualifiers.
+     */
+
+    static void accept_key(key_return_type) BOOST_NOEXCEPT;
+
+    static key_return_type key_from_value(const value_type& x)
+    BOOST_NOEXCEPT_IF(
+      noexcept(KeyFromValue())&&
+      noexcept(rep_type::accept_key(boost::declval<KeyFromValue&>()(x))))
+    {
+      KeyFromValue k;
+      return k(x);
+    }
+
   public:
     /* template ctors */
 
@@ -122,8 +137,6 @@ struct variant_key_value:value_marker
   private:
     friend struct variant_key_value;
 
-    static void accept_key(key_return_type) BOOST_NOEXCEPT;
-
     key_type* key_ptr()const
     {
       return static_cast<key_type*>(static_cast<void*>(&key_spc));
@@ -132,15 +145,6 @@ struct variant_key_value:value_marker
     value_type* value_ptr()const
     {
       return static_cast<value_type*>(static_cast<void*>(&value_spc));
-    }
-
-    static key_return_type key_from_value(const value_type& x)
-    BOOST_NOEXCEPT_IF(
-      noexcept(KeyFromValue())&&
-      noexcept(rep_type::accept_key(boost::declval<KeyFromValue&>()(x))))
-    {
-      KeyFromValue k;
-      return k(x);
     }
 
     void key_construct_value()const
