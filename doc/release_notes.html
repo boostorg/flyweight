@@ -31,6 +31,7 @@ Acknowledgements
 <h2>Contents</h2>
 
 <ul>
+  <li><a href="#boost_1_94">Boost 1.94 release</a></li>
   <li><a href="#boost_1_90">Boost 1.90 release</a></li>
   <li><a href="#boost_1_87">Boost 1.87 release</a></li>
   <li><a href="#boost_1_83">Boost 1.83 release</a></li>
@@ -51,6 +52,20 @@ Acknowledgements
   <li><a href="#boost_1_39">Boost 1.39 release</a></li>
   <li><a href="#boost_1_38">Boost 1.38 release</a></li>
 </ul>
+
+<h2><a name="boost_1_94">Boost 1.94 release</a></h2>
+
+<p>
+<ul>
+  <li><a href="tutorial/key_value.html#key_extractor">Key extractors</a> 
+    are now allowed to return a temporary <code>Key</code> instead of
+    a <code>const Key&amp;</code>. This is useful when the key is not a
+    data member of the stored value but can still be computed from it.
+    An <a href="examples.html#example10">example</a> is provided that leverages
+    this new feature to implement string interning without temporary
+    <code>std::string</code>s during lookup.</li>
+</ul>
+</p>
 
 <h2><a name="boost_1_90">Boost 1.90 release</a></h2>
 
@@ -267,9 +282,9 @@ Acknowledgements
 
 <br>
 
-<p>Revised September 20th 2025</p>
+<p>Revised December 26th 2026</p>
 
-<p>&copy; Copyright 2006-2025 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
+<p>&copy; Copyright 2006-2026 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
 Distributed under the Boost Software 
 License, Version 1.0. (See accompanying file <a href="../../../LICENSE_1_0.txt">
 LICENSE_1_0.txt</a> or copy at <a href="http://www.boost.org/LICENSE_1_0.txt">
