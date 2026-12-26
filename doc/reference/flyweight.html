@@ -191,7 +191,7 @@ for <code>value_type</code> results in a reduction in memory usage.
 <p>
 <code>flyweight</code> is parameterized according to some aspects:
 <ul>
-  <li>Types <code>key_value</code> and <code>value_type</code>
+  <li>Types <code>key_type</code> and <code>value_type</code>
     (possibly equal), where <code>key_type</code> serves as a
     key type to lookup and construct internal shared instances of
     objects of <code>value_type</code>.
@@ -296,7 +296,7 @@ objects constructed from equivalent keys.
 
   <span class=comment>// convertibility to underlying type:</span>
 
-  <span class=keyword>const</span> <span class=identifier>key_type</span><span class=special>&amp;</span>   <span class=identifier>get_key</span><span class=special>()</span> <span class=keyword>const</span> <span class=keyword>noexcept</span><span class=special>(</span><b>see below</b><span class=special>)</span><span class=special>;</span>
+  <b>see below</b>         <span class=identifier>get_key</span><span class=special>()</span> <span class=keyword>const</span> <span class=keyword>noexcept</span><span class=special>(</span><b>see below</b><span class=special>)</span><span class=special>;</span>
   <span class=keyword>const</span> <span class=identifier>value_type</span><span class=special>&amp;</span> <span class=identifier>get</span><span class=special>()</span> <span class=keyword>const</span> <span class=keyword>noexcept</span><span class=special>;</span>
   <span class=keyword>const</span> <span class=identifier>value_type</span><span class=special>&amp;</span> <span class=keyword>operator</span><span class=special>*()</span> <span class=keyword>const</span> <span class=keyword>noexcept</span><span class=special>;</span>
   <span class=keyword>operator</span> <span class=keyword>const</span>    <span class=identifier>value_type</span><span class=special>&amp;()</span> <span class=keyword>const</span> <span class=keyword>noexcept</span><span class=special>;</span>  
@@ -323,10 +323,12 @@ are both equal to <code>T</code>. In the second case, <code>key_type</code>=<cod
 of <code>flyweight</code> is a <i>key-value</i> flyweight.
 <code>value_type</code> is the type of the values flyweight objects give access to,
 while value lookup is based on associated <code>key_type</code> values.
-<code>key_value</code> must be
+<code>key_type</code> must be
 <a href="https://en.cppreference.com/w/cpp/named_req/MoveConstructible"><code>MoveConstructible</code></a>
 and <code>value_type</code> must be constructible from <code>key_type</code>;
-additionally, <code>key_value</code> must
+if <code>flyweight</code> is key-value and a key extractor returning by value is provided, <code>key_type</code> must be
+<a href="https://en.cppreference.com/w/cpp/named_req/CopyConstructible"><code>CopyConstructible</code></a>;
+additionally, <code>key_type</code> must
 conform to any extra requirements imposed by the type of factory used.
 For key-value flyweights, it is guaranteed that the creation or assignment of a flyweight
 object results in at most one construction (or copy construction in some
@@ -487,15 +489,21 @@ flyweight&amp; operator=(value_type&amp;&amp; x);</code>
 
 <h4><a name="convertibility">Convertibility to the underlying types</a></h4>
 
-<code>const key_type&amp; get_key() const noexcept(<b>see below</b>);</code>
+<code><b>see below</b> get_key() const noexcept(<b>see below</b>);</code>
 
 <blockquote>
-<b>Returns:</b> A copy of the key used to construct the
+<b>Return type</b>: <code>key_type</code> if <code>flyweight</code> is key-value and
+a key extractor returning by value is provided,
+<code>const key_type&amp;</code> otherwise.<br>
+<b>Returns:</b> A key equivalent to the key used to construct the
 <code>value_type</code> associated to the <code>flyweight</code>
 object.<br>
-<b>Note:</b> <code>noexcept</code> if <code>flyweight</code> is not key-value or else
-<code>KeyFromValue</code> was not provided or else
-<code>noexcept(std::declval&lt;KeyFromValue&gt;()(std::declval&lt;const value_type&amp;&gt;()))</code>.
+<b>Note:</b> <code>noexcept</code> if <code>flyweight</code> is not key-value
+or no key extractor is provided, or else if all of the following hold:
+<ul>
+  <li>Default construction, invocation and destruction of the key extractor are non-throwing.</li>
+  <li>If the key extractor returns by value, copy and move construction of <code>key_type</code> are non-throwing.</li>
+</ul>
 </blockquote>
 
 <code>const value_type&amp; get() const noexcept;<br>
@@ -791,9 +799,9 @@ Key-value flyweights
 
 <br>
 
-<p>Revised September 28th 2024</p>
+<p>Revised December 26th 2026</p>
 
-<p>&copy; Copyright 2006-2024 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
+<p>&copy; Copyright 2006-2026 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
 Distributed under the Boost Software 
 License, Version 1.0. (See accompanying file <a href="../../../../LICENSE_1_0.txt">
 LICENSE_1_0.txt</a> or copy at <a href="http://www.boost.org/LICENSE_1_0.txt">
