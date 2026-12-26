@@ -20,6 +20,7 @@
 #include <boost/flyweight/detail/value_tag.hpp>
 #include <boost/flyweight/key_value_fwd.hpp>
 #include <boost/mpl/assert.hpp>
+#include <boost/mpl/identity.hpp>
 #include <boost/type_traits/aligned_storage.hpp>
 #include <boost/type_traits/alignment_of.hpp> 
 #include <boost/type_traits/declval.hpp>
@@ -50,11 +51,17 @@ namespace detail{
 template<typename Key,typename Value,typename KeyFromValue>
 struct variant_key_value:value_marker
 {
-  typedef Key                          key_type;
-  typedef decltype(
-    boost::declval<KeyFromValue&>()(
-      boost::declval<const Value&>())) key_return_type;
-  typedef Value                        value_type;
+  typedef Key                                   key_type;
+
+  /* mpl::identity wrapper used as a workaround for a bogus C2833
+   * error in VS2015/2017.
+   */
+  typedef typename mpl::identity<
+    decltype(
+      boost::declval<KeyFromValue&>()(
+        boost::declval<const Value&>()))>::type key_return_type;
+
+  typedef Value                                 value_type;
 
   class rep_type
   {
