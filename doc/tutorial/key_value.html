@@ -78,7 +78,7 @@ equivalent to
 </pre></blockquote>
 
 <p>
-This is unnaceptably costly: we are constructing a massive temporary
+This is unacceptably costly: we are constructing a massive temporary
 object just to throw it away in most cases, since Boost.Flyweight most
 likely already has an internal equivalent object to which <code>fw</code>
 will be bound --value sharing is the key feature behind the flyweight
@@ -94,7 +94,7 @@ value has been found.
 <code>flyweight&lt;T&gt;</code> makes this distinction between key and value
 blurry because it uses <code>T</code> both as the key type and
 its associated value type. When this is inefficient, as in our texture
-example, we can explicity specify both types using the
+example, we can explicitly specify both types using the
 <a href="../reference/key_value.html#key_value_construct"><code>key_value</code></a>
 construct:
 </p>
@@ -173,15 +173,17 @@ extractor</i></a> as part of the flyweight type definition:
 <p>
 The specification of a key extractor in the
 definition of a key-value flyweight results in internal space optimizations,
-as the keys need not be stored along the values but are retrieved from
-them instead. So, it is always a good idea to provide a key extractor when
+as the keys need not be stored alongside the values but are retrieved from
+them instead (either because the key is already a data member or because it
+can be computed from the value). So, it is generally a good idea to provide a key extractor when
 possible even if your program does not contain assignment statements like
 the one above.
 </p>
 
 <p>
-Examples <a href="../examples.html#example2">2</a> and
-<a href="../examples.html#example5">5</a>
+Examples <a href="../examples.html#example2">2</a>, 
+<a href="../examples.html#example5">5</a> and
+<a href="../examples.html#example10">10</a>
 of the examples section make use of key-value flyweights.
 </p>
 
@@ -198,7 +200,10 @@ and interoperate with
 <a href="../../../container_hash/index.html">Boost.ContainerHash</a>, where equality and
 hash compatibility are requirements imposed by the default internal factory of
 Boost.Flyweight and can change if this factory is further configured or replaced
-by the user. The only requisite retained on <code>T</code> is that it must be
+by the user. 
+If a key extractor returning the key by value is provided, <code>K</code> must additionally be 
+<a href="https://en.cppreference.com/w/cpp/named_req/CopyConstructible"><code>CopyConstructible</code></a>.
+The only requisite retained on <code>T</code> is that it must be
 constructible from <code>K</code>; only in the case that a flyweight is directly
 assigned a <code>T</code> object is also <code>T</code> required to be
 <a href="https://en.cppreference.com/w/cpp/named_req/CopyConstructible"><code>CopyConstructible</code></a>
@@ -222,9 +227,9 @@ Configuring Boost.Flyweight
 
 <br>
 
-<p>Revised September 27th 2024</p>
+<p>Revised December 26th 2026</p>
 
-<p>&copy; Copyright 2006-2024 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
+<p>&copy; Copyright 2006-2026 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
 Distributed under the Boost Software 
 License, Version 1.0. (See accompanying file <a href="../../../../LICENSE_1_0.txt">
 LICENSE_1_0.txt</a> or copy at <a href="http://www.boost.org/LICENSE_1_0.txt">

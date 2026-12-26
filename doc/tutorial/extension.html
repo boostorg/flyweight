@@ -450,10 +450,12 @@ element into the following:
     Expression</code></a> accepting two different types named
     <code>Value</code> and <code>Key</code> such that
     <code>Value</code> is implicitly convertible to
-    <code>const Key&amp;</code>. The expression is expected
+    <code>const Key&amp;</code> (or <code>Key</code> if a
+    <a href="key_value.html#key_extractor">key extractor</a> is used that
+    returns the key by value). The expression is expected
     to return
     a type implicitly convertible to both <code>const Value&amp;</code>
-    and <code>const Key&amp;</code>.
+    and <code>const Key&amp;</code> (or <code>Key</code>, respectively).
     <code>Tracking::entry_type</code> corresponds to the actual
     type of the entries stored into the
     <a href="configuration.html#factory_types">flyweight factory</a>:
@@ -478,10 +480,8 @@ element into the following:
 </ul>
 So, in order to define the factory of some instantiation
 <code>fw_t</code> of <code>flyweight</code>, <code>Tracking::entry_type</code>
-is invoked with an internal type <code>Value</code> implicitly convertible
-to <code>const fw_t::key_type&amp;</code> to obtain the entry type for the factory,
-which must be convertible to both <code>const Value&amp;</code> and
-<code>const fw_t::key_type&amp;</code>.
+is invoked with an internal type <code>Value</code> and the type
+<code>fw_t::key_type</code> to obtain the entry type for the factory.
 Then, <code>Tracking::handle_type</code> is fed an internal handle
 type and a tracking policy helper to produce the factory handle type.
 The observant reader might have detected an apparent circularity: 
@@ -549,9 +549,9 @@ Technical issues
 
 <br>
 
-<p>Revised September 27th 2024</p>
+<p>Revised December 26th 2026</p>
 
-<p>&copy; Copyright 2006-2024 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
+<p>&copy; Copyright 2006-2026 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
 Distributed under the Boost Software 
 License, Version 1.0. (See accompanying file <a href="../../../../LICENSE_1_0.txt">
 LICENSE_1_0.txt</a> or copy at <a href="http://www.boost.org/LICENSE_1_0.txt">
