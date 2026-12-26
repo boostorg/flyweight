@@ -131,6 +131,11 @@ public:
   typedef typename detail::key_return_type<
     rep_type,key_type
   >::type                                    key_return_type;
+
+private:
+  static void accept_key(key_return_type) BOOST_NOEXCEPT;
+
+public:
   typedef typename mpl::apply2<
     typename TrackingPolicy::entry_type,
     rep_type,
@@ -224,8 +229,6 @@ private:
     HolderSpecifier,
     holder_arg
   >::type                             holder_type;
-
-  static void accept_key(key_return_type) BOOST_NOEXCEPT;
 
   /* [key|copy|move]_construct_value: poor-man's pre-C++11 lambdas */
 

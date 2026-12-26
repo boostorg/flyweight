@@ -56,6 +56,8 @@ class refcounted_value
 {
   typedef typename detail::key_return_type<Value,Key>::type key_return_type;
 
+  static void accept_key(key_return_type) BOOST_NOEXCEPT;
+
 public:
   explicit refcounted_value(const Value& x_):
     x(x_),ref(0),del_ref(0)
@@ -106,8 +108,6 @@ private:
   bool release_deleter()const{return (--del_ref==0);}
 
 private: 
-  static void accept_key(key_return_type) BOOST_NOEXCEPT;
-
   Value                               x;
   mutable boost::detail::atomic_count ref;
   mutable long                        del_ref;
