@@ -51,7 +51,7 @@ A <a href="https://en.cppreference.com/w/cpp/named_req/DefaultConstructible"><co
 type <code>KeyFromValue</code> is said
 to be a key extractor from <code>Value</code> to <code>Key</code> if
 <ol>
-  <li><code>kfv(cv)</code> is defined and have type <code>const Key&amp;</code>,</li>
+  <li><code>kfv(cv)</code> is well-formed and returns either <code>const Key&amp;</code> or <code>Key</code>,</li>
   <li><code>kfv(cv)</code> is equivalent to <code>kfv(Value(cv))</code>,</li>
   <li><code>kfv(Value(k))</code> is equivalent to <code>k</code>,</li>
 </ol>
@@ -111,9 +111,9 @@ Tags
 
 <br>
 
-<p>Revised September 27th 2024</p>
+<p>Revised December 26th 2026</p>
 
-<p>&copy; Copyright 2006-2024 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
+<p>&copy; Copyright 2006-2026 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
 Distributed under the Boost Software 
 License, Version 1.0. (See accompanying file <a href="../../../../LICENSE_1_0.txt">
 LICENSE_1_0.txt</a> or copy at <a href="http://www.boost.org/LICENSE_1_0.txt">

@@ -1,4 +1,4 @@
-/* Copyright 2006-2023 Joaquin M Lopez Munoz.
+/* Copyright 2006-2026 Joaquin M Lopez Munoz.
  * Distributed under the Boost Software License, Version 1.0.
  * (See accompanying file LICENSE_1_0.txt or copy at
  * http://www.boost.org/LICENSE_1_0.txt)
@@ -49,6 +49,7 @@ void save(
   const unsigned int /*version*/)
 {
   typedef ::boost::flyweights::flyweight<T,Arg1,Arg2,Arg3>    flyweight;
+  typedef typename flyweight::key_type                        key_type;
   typedef ::boost::flyweights::detail::save_helper<flyweight> helper;
   typedef typename helper::size_type                          size_type;
 
@@ -57,7 +58,8 @@ void save(
   size_type n=hlp.find(f);
   ar<<make_nvp("item",n);
   if(n==hlp.size()){
-    ar<<make_nvp("key",f.get_key());
+    const key_type& k=f.get_key();
+    ar<<make_nvp("key",k);
     hlp.push_back(f);
   }
 }

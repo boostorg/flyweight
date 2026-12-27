@@ -132,10 +132,13 @@ A type <code>Tracking</code> is a tracking policy if:
     Expression</code></a> that resolves, when invoked with different types 
     (<code>Value</code>,<code>Key</code>) such that <code>Value</code> is
     <a href="https://en.cppreference.com/w/cpp/named_req/MoveConstructible"><code>MoveConstructible</code></a>
-    and implicitly convertible to <code>const Key&amp;</code>, to a
+    and implicitly convertible to <code>K</code>, where <code>K</code> is either <code>const Key&amp;</code> or <code>Key</code>, to a
     <a href="https://en.cppreference.com/w/cpp/named_req/MoveConstructible"><code>MoveConstructible</code></a>
     type <code>Entry</code> implicitly convertible to both <code>const Value&amp;</code>
-    and <code>const Key&amp;</code>.
+    and <code>K</code>.
+    If only the case <code>K</code> = <code>const Key&amp;</code> is supported, <code>Tracking</code>
+    cannot be used with key-value <code>flyweight</code>s whose
+    <a href="key_value.html#key_extractor">key extractor</a> returns by value.
   </li>
   <li>The expression <code>Tracking::handle_type</code> (or 
     <code>Tracking'::handle_type</code> if (b) applies) is an 
@@ -280,9 +283,9 @@ Performance
 
 <br>
 
-<p>Revised September 27th 2024</p>
+<p>Revised December 26th 2026</p>
 
-<p>&copy; Copyright 2006-2024 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
+<p>&copy; Copyright 2006-2026 Joaqu&iacute;n M L&oacute;pez Mu&ntilde;oz.
 Distributed under the Boost Software 
 License, Version 1.0. (See accompanying file <a href="../../../../LICENSE_1_0.txt">
 LICENSE_1_0.txt</a> or copy at <a href="http://www.boost.org/LICENSE_1_0.txt">

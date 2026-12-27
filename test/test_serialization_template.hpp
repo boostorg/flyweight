@@ -1,6 +1,6 @@
 /* Boost.Flyweight test template for serialization capabilities.
  *
- * Copyright 2006-2024 Joaquin M Lopez Munoz.
+ * Copyright 2006-2026 Joaquin M Lopez Munoz.
  * Distributed under the Boost Software License, Version 1.0.
  * (See accompanying file LICENSE_1_0.txt or copy at
  * http://www.boost.org/LICENSE_1_0.txt)
@@ -111,6 +111,12 @@ void test_serialization_template(
     boost::flyweights::key_value<std::string,texture,from_texture_to_string>
   >::type texture_flyweight;
 
+  typedef typename boost::mpl::apply1<
+    FlyweightSpecifier,
+    boost::flyweights::key_value<
+      std::string,texture,from_texture_to_tmp_string>
+  >::type tmp_key_texture_flyweight;
+
   const char* words[]={"hello","boost","flyweight","boost","bye","c++","c++"};
   test_serialization_template<string_flyweight>(
     &words[0],&words[0]+LENGTHOF(words));
@@ -120,6 +126,8 @@ void test_serialization_template(
   const char* textures[]={
     "wood","grass","sand","granite","terracotta","wood","sand","grass"};
   test_serialization_template<texture_flyweight>(
+    &textures[0],&textures[0]+LENGTHOF(textures));
+  test_serialization_template<tmp_key_texture_flyweight>(
     &textures[0],&textures[0]+LENGTHOF(textures));
 }
 

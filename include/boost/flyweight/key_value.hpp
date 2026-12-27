@@ -1,4 +1,4 @@
-/* Copyright 2006-2024 Joaquin M Lopez Munoz.
+/* Copyright 2006-2026 Joaquin M Lopez Munoz.
  * Distributed under the Boost Software License, Version 1.0.
  * (See accompanying file LICENSE_1_0.txt or copy at
  * http://www.boost.org/LICENSE_1_0.txt)
@@ -20,6 +20,7 @@
 #include <boost/flyweight/detail/value_tag.hpp>
 #include <boost/flyweight/key_value_fwd.hpp>
 #include <boost/mpl/assert.hpp>
+#include <boost/mpl/identity.hpp>
 #include <boost/type_traits/aligned_storage.hpp>
 #include <boost/type_traits/alignment_of.hpp> 
 #include <boost/type_traits/declval.hpp>
@@ -50,11 +51,35 @@ namespace detail{
 template<typename Key,typename Value,typename KeyFromValue>
 struct variant_key_value:value_marker
 {
-  typedef Key   key_type;
-  typedef Value value_type;
+  typedef Key                                   key_type;
+
+  /* mpl::identity wrapper used as a workaround for a bogus C2833
+   * error in VS2015/2017.
+   */
+  typedef typename mpl::identity<
+    decltype(
+      boost::declval<KeyFromValue&>()(
+        boost::declval<const Value&>()))>::type key_return_type;
+
+  typedef Value                                 value_type;
 
   class rep_type
   {
+    /* Defined early for the benefit of compilers having trouble with
+     * these being used in noexcept(noexcept(...)) qualifiers.
+     */
+
+    static void accept_key(key_return_type) BOOST_NOEXCEPT;
+
+    static key_return_type key_from_value(const value_type& x)
+    BOOST_NOEXCEPT_IF(
+      noexcept(KeyFromValue())&&
+      noexcept(rep_type::accept_key(boost::declval<KeyFromValue&>()(x))))
+    {
+      KeyFromValue k;
+      return k(x);
+    }
+
   public:
     /* template ctors */
 
@@ -100,9 +125,11 @@ struct variant_key_value:value_marker
       else          key_ptr()->~key_type();
     }
 
-    operator const key_type&()const
-    BOOST_NOEXCEPT_IF(noexcept(
-      boost::declval<KeyFromValue>()(boost::declval<const value_type&>())))
+    operator key_return_type()const
+    BOOST_NOEXCEPT_IF(
+      noexcept(rep_type::accept_key(rep_type::key_from_value(
+        boost::declval<const value_type&>())))&&
+      noexcept(rep_type::accept_key(boost::declval<key_type&>())))
     {
       if(value_cted)return key_from_value(*value_ptr());
       else          return *key_ptr();
@@ -125,12 +152,6 @@ struct variant_key_value:value_marker
     value_type* value_ptr()const
     {
       return static_cast<value_type*>(static_cast<void*>(&value_spc));
-    }
-
-    static const key_type& key_from_value(const value_type& x)
-    {
-      KeyFromValue k;
-      return k(x);
     }
 
     void key_construct_value()const

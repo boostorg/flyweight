@@ -1,6 +1,6 @@
 /* Boost.Flyweight test suite.
  *
- * Copyright 2006-2024 Joaquin M Lopez Munoz.
+ * Copyright 2006-2026 Joaquin M Lopez Munoz.
  * Distributed under the Boost Software License, Version 1.0.
  * (See accompanying file LICENSE_1_0.txt or copy at
  * http://www.boost.org/LICENSE_1_0.txt)
@@ -21,6 +21,7 @@
 #include "test_no_tracking.hpp"
 #include "test_serialization.hpp"
 #include "test_set_factory.hpp"
+#include "test_tmp_key_extractor.hpp"
 
 int main()
 {
@@ -35,6 +36,7 @@ int main()
   test_no_tracking();
   test_serialization();
   test_set_factory();
+  test_tmp_key_extractor();
 
   return boost::report_errors();
 }

@@ -1,4 +1,4 @@
-/* Copyright 2006-2024 Joaquin M Lopez Munoz.
+/* Copyright 2006-2026 Joaquin M Lopez Munoz.
  * Distributed under the Boost Software License, Version 1.0.
  * (See accompanying file LICENSE_1_0.txt or copy at
  * http://www.boost.org/LICENSE_1_0.txt)
@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <boost/config/workaround.hpp>
 #include <boost/core/invoke_swap.hpp>
+#include <boost/flyweight/detail/key_return_type.hpp>
 #include <boost/flyweight/refcounted_fwd.hpp>
 #include <boost/flyweight/tracking_tag.hpp>
 #include <boost/smart_ptr/detail/atomic_count.hpp>
@@ -53,6 +54,10 @@ namespace detail{
 template<typename Value,typename Key>
 class refcounted_value
 {
+  typedef typename detail::key_return_type<Value,Key>::type key_return_type;
+
+  static void accept_key(key_return_type) BOOST_NOEXCEPT;
+
 public:
   explicit refcounted_value(const Value& x_):
     x(x_),ref(0),del_ref(0)
@@ -83,9 +88,12 @@ public:
     return *this;
   }
 #endif
-  
-  operator const Value&()const{return x;}
-  operator const Key&()const{return x;}
+
+  operator const Value&()const BOOST_NOEXCEPT{return x;}
+  operator key_return_type()const
+  BOOST_NOEXCEPT_IF(
+    noexcept(refcounted_value::accept_key(boost::declval<const Value&>())))
+  {return x;}
     
 #if !defined(BOOST_NO_MEMBER_TEMPLATE_FRIENDS)
 private:
@@ -99,7 +107,7 @@ private:
   void add_deleter()const{++del_ref;}
   bool release_deleter()const{return (--del_ref==0);}
 
-private:
+private: 
   Value                               x;
   mutable boost::detail::atomic_count ref;
   mutable long                        del_ref;
